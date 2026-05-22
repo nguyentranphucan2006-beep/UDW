@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="#"><img src="/image/logosw.png" alt="" height="50px" /></a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" aria-current="page">Trang chủ
+                        <span class="visually-hidden">(current)</span></a>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">Giới thiệu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Tin tức</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+            </ul>
+            <form class="d-flex my-2 my-lg-0" (ngSubmit)="onSearch()">
+                <input class="form-control me-sm-2" type="text" name="searching"
+                    placeholder="Search..." [(ngModel)]="searching" />
+                <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Tìm kiếm</button>
+            </form>
+            <ul class="navbar-nav mt-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#">Đăng ký</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="dropdownId" data-bs-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">Admin</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                        <a class="dropdown-item" href="#">Đăng nhập</a>
+                        <a class="dropdown-item" href="#">Đăng xuất</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link position-relative me-4 my-auto" href="#">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="position-absolute rounded-circle d-flex align-items-center justify-content-center text-danger px-1"
+                            style="top: 3px; left: 20px; height: 20px; min-width: 20px; font-weight: bold">2</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

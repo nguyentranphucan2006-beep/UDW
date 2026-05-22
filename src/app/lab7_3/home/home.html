@@ -1,0 +1,74 @@
+<div class="container">
+    <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+        <ol class="carousel-indicators">
+            @for (item of items; track $index) {
+                <li data-bs-target="#carouselId" [attr.data-bs-slide-to]="$index"
+                    [class.active]="$index === 0" [attr.aria-current]="true"
+                    [attr.aria-label]="'Slide ' + ($index + 1)">
+                </li>
+            }
+        </ol>
+        <div class="carousel-inner" role="listbox">
+            @for (item of items; track $index) {
+                <div class="carousel-item" [class.active]="$index === 0">
+                    <img [src]="item.image" class="w-100 d-block img-fluid" loading="eager" alt="Slide image">
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!---Danh mục-->
+    <div class="mt-3 category-container">
+        <span style="background-color: #DC0000; padding: 10px 20px; font-size: 16px; color: white; border-radius: 5px;">TẤT CẢ EBOOK</span>
+        <div class="category-wrapper">
+            <div class="category-item"><img width="60%" src="/image/danhmuc1.png" alt=""><p>KGVH Hồ Chí Minh</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc2.png" alt=""><p>Kinh tế</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc3.png" alt=""><p>Văn hóa xã hội</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc4.png" alt=""><p>Lịch sử - Chính trị</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc5.png" alt=""><p>Sức khỏe & Cuộc sống</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc6.png" alt=""><p>Giáo trình</p></div>
+            <div class="category-item"><img width="60%" src="/image/danhmuc7.png" alt=""><p>Thiếu nhi</p></div>
+        </div>
+    </div>
+
+    <!----EBOOK - DANH SÁCH SÁCH (có lọc tìm kiếm)-->
+    <div class="row mb-2">
+        <div class="row row-cols-1 row-cols-lg-4 gy-3">
+            @for (book of filteredBooks; track book.id) {
+                <div class="col">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="card h-100">
+                            <img class="card-img-top" [src]="bookImage(book)" width="100%" [alt]="book.title" />
+                            <div class="card-body">
+                                <h5 class="book-title">{{book.title}}</h5>
+                                <p class="card-text">Tác giả: {{book.author}}</p>
+                                <div class="price">
+                                    {{discountPrice(book.price, book.discount).toLocaleString()}} đ
+                                    <span class="discount-badge">-{{book.discount}}</span>
+                                </div>
+                                <div class="old-price">{{book.price.toLocaleString()}} đ</div>
+                                <div class="publish-date">Năm xuất bản: {{book.publishDate}}</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            } @empty {
+                <p class="text-center text-muted my-4">Không tìm thấy sách phù hợp.</p>
+            }
+        </div>
+    </div>
+
+    <!----CÂU NÓI HAY-->
+    <div class="quote-box">
+        <p class="quote-text">"Bạn biết rằng bạn đã đọc một cuốn sách hay khi bạn giở đến trang cuối cùng
+            và cảm thấy như mình vừa chia tay một người bạn". (Khuyết danh)</p>
+    </div>
+</div>

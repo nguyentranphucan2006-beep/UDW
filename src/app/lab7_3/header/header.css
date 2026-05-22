@@ -1,0 +1,16 @@
+/* Reset CSS */
+form.d-flex input {
+    width: 300px;
+}
+.navbar-nav .nav-link,
+.btn {
+    white-space: nowrap;
+}
+.btn {
+    padding: 5px 10px;
+    font-size: 15px;
+}
+.navbar-nav {
+    gap: 10px;
+    /* Tạo khoảng cách giữa các mục */
+}
